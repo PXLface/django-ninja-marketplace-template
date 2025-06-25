@@ -9,11 +9,9 @@ APP_CONTAINER = main-app
 MANAGE_PY = python manage.py
 
 
-
 .PHONY: storages
 storages:
 	${DC} -f ${STORAGES_FILE} ${ENV} up -d
-
 
 .PHONY: storages-down
 storages-down:
@@ -39,7 +37,6 @@ app-logs:
 app-down:
 	${DC} -f ${APP_FILE} -f ${STORAGES_FILE} down
 
-
 .PHONY: migrate
 migrate:
 	${EXEC} ${APP_CONTAINER} ${MANAGE_PY} migrate 
@@ -55,3 +52,7 @@ superuser:
 .PHONY: collectstatic
 collectstatic:
 	${EXEC} ${APP_CONTAINER} ${MANAGE_PY} collectstatic
+
+.PHONY: run-test
+run-test:
+	${EXEC} ${APP_CONTAINER} pytest
