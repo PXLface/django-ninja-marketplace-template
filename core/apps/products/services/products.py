@@ -7,8 +7,10 @@ from typing import Iterable
 from django.db.models import Q
 
 from api.filters import PaginationIn
-from api.v1.products.filters import ProductFilters
+
 from core.apps.products.entities.products import Product
+from core.apps.products.exceptions.products import ProductNotFound
+from core.apps.products.fitlers.products import ProductFilters
 from core.apps.products.models.products import Product as ProductDTO
 
 
@@ -21,8 +23,12 @@ class IProductService(ABC):
     def get_product_count(self, filters: ProductFilters) -> int:
         ...
 
+    @abstractmethod
+    def get_by_id(self, product_id: int) -> int:
+        ...
 
-# TODO: Закинуть фильтры в сервисный слой чтобы избежать нарушения D из SOLID
+
+
 class ORMProductService(IProductService):
     def _build_product_query(self, filters: ProductFilters) -> Q:
         query = Q(is_visible=True)
@@ -46,3 +52,11 @@ class ORMProductService(IProductService):
     def get_product_count(self, filters: ProductFilters) -> int:
         query = self._build_product_query(filters)
         return ProductDTO.objects.filter(query).count()
+
+    def get_by_id(self, product_id: int) -> int:
+        try:
+            product_dto = ProductDTO.objects.get(pk=product_id)
+        except ProductDTO.DoesNotExist:
+            raise ProductNotFound(product_id=product_id)
+        
+        return product_dto.to_entity()

@@ -3,11 +3,12 @@
 2. Test product returns all/, w/pagination, test filter (description, title, no match)
 """
 import pytest
+from core.apps.products.fitlers.products import ProductFilters
 from tests.facttories.products import ProductModelFactory
 from tests.services.conftest import IProductService
 
 from api.filters import PaginationIn
-from api.v1.products.filters import ProductFilters
+
 
 
 @pytest.mark.django_db
