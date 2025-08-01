@@ -1,4 +1,7 @@
-from abc import ABC, abstractmethod
+from abc import (
+    ABC,
+    abstractmethod,
+)
 from dataclasses import dataclass
 from typing import Iterable
 
@@ -7,7 +10,7 @@ from core.apps.customers.entities import Customer
 
 class ISenderService(ABC):
     @abstractmethod
-    def send_code(self, customer: Customer, code:str) -> None:
+    def send_code(self, customer: Customer, code: str) -> None:
         ...
 
 

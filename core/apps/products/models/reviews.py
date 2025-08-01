@@ -5,18 +5,19 @@ from core.apps.customers.entities import Customer as CustomerEntity
 from core.apps.products.entities.products import Product as ProductEntity
 from core.apps.products.entities.reviews import Reviews as ReviewEntity
 
+
 class Review(TimedBaseModel):
     customer = models.ForeignKey(
         to='customers.Customer',
         verbose_name='Reviewer',
         related_name='product_reviews',
-        on_delete=models.CASCADE
+        on_delete=models.CASCADE,
     )
     product = models.ForeignKey(
         to='products.Product',
         verbose_name='Product',
         related_name='product_reviews',
-        on_delete=models.CASCADE
+        on_delete=models.CASCADE,
     )
     rating = models.PositiveSmallIntegerField(
         verbose_name='User rating',
@@ -24,8 +25,8 @@ class Review(TimedBaseModel):
     )
     text = models.TextField(verbose_name='Review text', blank=True, default='')
 
-
     # TODO: Передавать только review
+
     @classmethod
     def from_entity(
         cls,
@@ -38,7 +39,7 @@ class Review(TimedBaseModel):
             product_id=product.id,
             customer_id=customer.id,
             text=review.text,
-            rating=review.rating,      
+            rating=review.rating,
         )
 
     def to_entity(self) -> ReviewEntity:
@@ -49,7 +50,6 @@ class Review(TimedBaseModel):
             created_at=self.created_at,
             updated_at=self.updated_at,
         )
-
 
     class Meta:
         verbose_name = 'Product review'

@@ -1,18 +1,22 @@
-from datetime import datetime
 from logging import Logger
+
 from django.http import HttpRequest
-from ninja import Header, Router
+from ninja import (
+    Header,
+    Router,
+)
 from ninja.errors import HttpError
+
 import orjson
 
 from api.schemas import ApiResponse
-
-from api.v1.reviews.schemas import CreateReviewSchema, ReviewInSchema, ReviewOutSchema
+from api.v1.reviews.schemas import (
+    ReviewInSchema,
+    ReviewOutSchema,
+)
 from core.apps.common.exceptions import ServiceException
-from core.apps.products.services.reviews import IReviewService
 from core.apps.products.use_cases.reviews.create import CreateReviewUseCase
 from core.project.containers import get_container
-from core.apps.customers.services.auth import IAuthService
 
 
 router = Router(tags=['Reviews'])
@@ -42,7 +46,7 @@ def create_review(
             status_code=400,
             message=error.message,
         )
-    
+
     return ApiResponse(
-        data=ReviewOutSchema.from_entity(result)
+        data=ReviewOutSchema.from_entity(result),
     )

@@ -7,7 +7,6 @@ from typing import Iterable
 from django.db.models import Q
 
 from api.filters import PaginationIn
-
 from core.apps.products.entities.products import Product
 from core.apps.products.exceptions.products import ProductNotFound
 from core.apps.products.fitlers.products import ProductFilters
@@ -26,7 +25,6 @@ class IProductService(ABC):
     @abstractmethod
     def get_by_id(self, product_id: int) -> int:
         ...
-
 
 
 class ORMProductService(IProductService):
@@ -58,5 +56,5 @@ class ORMProductService(IProductService):
             product_dto = ProductDTO.objects.get(pk=product_id)
         except ProductDTO.DoesNotExist:
             raise ProductNotFound(product_id=product_id)
-        
+
         return product_dto.to_entity()

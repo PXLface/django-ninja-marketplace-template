@@ -140,8 +140,8 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 ELASTIC_APM = {
     'SERVICE_NAME': 'reviews',
-    # 'SECRET_TOKEN': env('APM_SECRET_TOKEN', default='secrettoken'),
-    'SERVER_URL': env('APM_URL', 'http://apm-server:8200'),
+    'SECRET_TOKEN': env('APM_SECRET_TOKEN', default='secrettoken'),
+    #'SERVER_URL': env('APM_URL', 'http://apm-server:8200'),
     'DEBUG': DEBUG,
     'CAPTURE_BODY': 'all',
     'ENVIRONMENT': 'prod',

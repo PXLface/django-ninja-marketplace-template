@@ -9,13 +9,9 @@ from api.v1.customers.schemas import (
     TokenInSchema,
     TokenOutSchema,
 )
-from core.project.containers import get_container
 from core.apps.common.exceptions import ServiceException
-from core.apps.customers.services.auth import AuthService, IAuthService
-from core.apps.customers.services.codes import DjangoCacheCodeService
-from core.apps.customers.services.customers import ORMCustomerService
-from core.apps.customers.services.senders import DummySenderService
-
+from core.apps.customers.services.auth import IAuthService
+from core.project.containers import get_container
 
 
 router = Router(tags=['Customers'])
@@ -25,7 +21,7 @@ router = Router(tags=['Customers'])
 def auth_handler(request: HttpRequest, schema: AuthInSchema) -> ApiResponse[AuthOutSchema]:
     container = get_container()
     service: IAuthService = container.resolve(IAuthService)
-    
+
     service.authorize(schema.phone)
     return ApiResponse(
         data=AuthOutSchema(
@@ -37,7 +33,7 @@ def auth_handler(request: HttpRequest, schema: AuthInSchema) -> ApiResponse[Auth
 @router.post('confirm', response=ApiResponse[TokenOutSchema], operation_id='confirmCode')
 def get_token_handler(request: HttpRequest, schema: TokenInSchema) -> ApiResponse[TokenOutSchema]:
     container = get_container()
-    
+
     service = container.resolve(IAuthService)
 
     try:

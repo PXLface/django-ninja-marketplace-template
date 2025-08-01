@@ -1,6 +1,7 @@
 
 
 from dataclasses import dataclass
+
 from core.apps.common.exceptions import ServiceException
 
 
@@ -10,20 +11,22 @@ class CodeException(ServiceException):
     def message(self):
         return 'Auth code exception occured'
 
+
 @dataclass
 class CodeNotFoundException(CodeException):
     code: str
-    
+
     @property
     def message(self):
         return 'Code not found'
+
 
 @dataclass
 class CodesNotEqualException(CodeException):
     code: str
     cached_code: str
     customer_phone: str
-    
+
     @property
     def message(self):
         return 'Codes are not equal'

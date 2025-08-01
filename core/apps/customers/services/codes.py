@@ -1,13 +1,16 @@
-
-
-
-from abc import ABC, abstractmethod
+from abc import (
+    ABC,
+    abstractmethod,
+)
 from random import randint
 
 from django.core.cache import cache
 
 from core.apps.customers.entities import Customer
-from core.apps.customers.exceptions.codes import CodeNotFoundException, CodesNotEqualException
+from core.apps.customers.exceptions.codes import (
+    CodeNotFoundException,
+    CodesNotEqualException,
+)
 
 
 class ICodeService(ABC):
@@ -31,12 +34,12 @@ class DjangoCacheCodeService(ICodeService):
 
         if cached_code is None:
             raise CodeNotFoundException(code=code)
-        
+
         if cached_code != code:
             raise CodesNotEqualException(
                 code=code,
                 cached_code=cached_code,
-                customer_phone=customer.phone
+                customer_phone=customer.phone,
             )
 
         cache.delete(customer.phone)

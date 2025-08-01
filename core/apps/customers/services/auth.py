@@ -1,9 +1,13 @@
-from abc import ABC, abstractmethod
+from abc import (
+    ABC,
+    abstractmethod,
+)
 from dataclasses import dataclass
 
 from core.apps.customers.services.codes import ICodeService
 from core.apps.customers.services.customers import ICustomerService
 from core.apps.customers.services.senders import ISenderService
+
 
 # TODO ВЫПИЛИТЬ БИЗНЕС ЛОГИКУ И ПЕРЕНЕСТИ ЕЕ В USECASЫ
 
@@ -12,7 +16,7 @@ class IAuthService(ABC):
     customer_service: ICustomerService
     codes_service: ICodeService
     sender_service: ISenderService
-    
+
     @abstractmethod
     def authorize(self, phone: str):
         ...
@@ -23,12 +27,12 @@ class IAuthService(ABC):
 
 
 class AuthService(IAuthService):
-    def authorize(self, phone:str):
+    def authorize(self, phone: str):
         customer = self.customer_service.get_or_create(phone)
         code = self.codes_service.generate_code(customer)
         self.sender_service.send_code(customer, code)
 
-    def confirm(self, code:str, phone: str):
+    def confirm(self, code: str, phone: str):
         customer = self.customer_service.get(phone)
         self.codes_service.validate_code(code, customer)
         return self.customer_service.generate_token(customer)

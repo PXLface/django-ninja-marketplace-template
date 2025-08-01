@@ -1,5 +1,6 @@
 from ninja import Schema
 
+
 class AuthInSchema(Schema):
     phone: str
 
@@ -9,7 +10,7 @@ class AuthOutSchema(Schema):
 
 
 class TokenOutSchema(Schema):
-    token:str
+    token: str
 
 
 class TokenInSchema(Schema):

@@ -1,8 +1,9 @@
 from ninja import Router
 
-from api.v1.products.handlers import router as product_router
 from api.v1.customers.handlers import router as customer_router
+from api.v1.products.handlers import router as product_router
 from api.v1.reviews.handlers import router as review_router
+
 
 router = Router(tags=['v1'])
 product_router.add_router('', review_router)

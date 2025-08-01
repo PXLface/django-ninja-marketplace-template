@@ -12,15 +12,12 @@ from api.schemas import (
     ApiResponse,
     ListPaginatedResponse,
 )
-
-from api.v1.products.schemas import ProductSchema
 from api.v1.products.filters import ProductFilters
+from api.v1.products.schemas import ProductSchema
 from core.apps.products.fitlers.products import ProductFilters as ProductFiltersEntity
+from core.apps.products.services.products import IProductService
 from core.project.containers import get_container
-from core.apps.products.services.products import (
-    IProductService,
-    ORMProductService,
-)
+
 
 router = Router(tags=["Products"])
 
@@ -33,7 +30,7 @@ def get_product_lits(
 ) -> ApiResponse[ListPaginatedResponse[ProductSchema]]:
     container = get_container()
     service: IProductService = container.resolve(IProductService)
-    
+
     product_list = service.get_product_list(
         filters=ProductFiltersEntity(search=filters.search),
         pagination=pagination_in,
@@ -46,4 +43,3 @@ def get_product_lits(
         total=product_count,
     )
     return ApiResponse(data=ListPaginatedResponse(items=items, pagination=pagination_out))
- 

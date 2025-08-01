@@ -1,4 +1,7 @@
-from abc import ABC, abstractmethod
+from abc import (
+    ABC,
+    abstractmethod,
+)
 from uuid import uuid4
 
 from core.apps.customers.entities import Customer
@@ -23,6 +26,7 @@ class ICustomerService(ABC):
     def get_by_token(self, token: str) -> Customer:
         ...
 
+
 class ORMCustomerService(ICustomerService):
     def get_or_create(self, phone: str) -> Customer:
         customer_dto, _ = CustomerModel.objects.get_or_create(phone=phone)
@@ -35,7 +39,7 @@ class ORMCustomerService(ICustomerService):
     def generate_token(self, customer: Customer) -> str:
         new_token = str(uuid4())
         CustomerModel.objects.filter(phone=customer.phone).update(
-            token=new_token
+            token=new_token,
         )
 
         return new_token

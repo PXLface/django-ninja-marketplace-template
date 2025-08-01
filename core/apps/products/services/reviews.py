@@ -1,16 +1,21 @@
-from abc import ABC, abstractmethod
+from abc import (
+    ABC,
+    abstractmethod,
+)
 from dataclasses import dataclass
 
 from core.apps.customers.entities import Customer as CustomerEntity
 from core.apps.products.entities.products import Product as ProductEntity
-from core.apps.products.exceptions.reviews import ReviewInvalidRating, SingleReviewError
-from core.apps.products.models.reviews import Review as ReviewModel
 from core.apps.products.entities.reviews import Reviews as ReviewEntity
-
+from core.apps.products.exceptions.reviews import (
+    ReviewInvalidRating,
+    SingleReviewError,
+)
+from core.apps.products.models.reviews import Review as ReviewModel
 
 
 class IReviewService(ABC):
-    
+
     @abstractmethod
     def check_review_exists(
         self,
@@ -43,7 +48,7 @@ class ORMReviewService(IReviewService):
             product=product,
             customer=customer,
         )
-        
+
         review_dto.save()
         return review_dto.to_entity()
 
@@ -54,6 +59,7 @@ class ORMReviewService(IReviewService):
     ) -> bool:
         return ReviewModel.objects.filter(product_id=product.id, customer_id=customer.id).exists()
 
+
 class IReviewValidatorService(ABC):
     def validate(
         self,
@@ -62,6 +68,7 @@ class IReviewValidatorService(ABC):
         review: ReviewEntity,
     ):
         ...
+
 
 @dataclass
 class SingleReviewValidatorService(IReviewValidatorService):
@@ -76,6 +83,7 @@ class SingleReviewValidatorService(IReviewValidatorService):
     ):
         if self.service.check_review_exists(product=product, customer=customer):
             raise SingleReviewError(product_id=product.id, customer_id=customer.id)
+
 
 class ReviewRatingValidatorService(IReviewValidatorService):
     def validate(
